@@ -1,0 +1,217 @@
+{
+  "kit_spec": 1,
+  "version": "0.1.0",
+  "authors": [
+    {"name": "Hariom Chaudhary"},
+    {"name": "The Dream Lab Innovations"}
+  ],
+  "copyright_year": "2026",
+  "manifest": {
+    "name": "rbaischolar",
+    "display_name": "RBAi Scholar",
+    "description": "Search RBAi Scholar's more than 24 million biomedical journal abstracts by meaning, by exact terms or both, look up papers by PubMed ID or DOI, find similar papers, and list a paper's references and citing papers. Your key goes only to scholar.thedreamlabinnovations.com.",
+    "repository": "https://github.com/Insightwithhari/biorouter-rbai-scholar",
+    "license": "Apache-2.0",
+    "env_vars": [
+      {
+        "key": "RBAI_SCHOLAR_KEY",
+        "required": true,
+        "auto_propagate": false,
+        "secret": true,
+        "description": "RBAi Scholar API key, which starts with rbai_sk_. It is sent only to scholar.thedreamlabinnovations.com. A free key gives 20 searches a day: https://thedreamlabinnovations.com/rbai-scholar#quickstart"
+      },
+      {
+        "key": "RBAI_SCHOLAR_LOG_LEVEL",
+        "required": false,
+        "auto_propagate": true,
+        "default": "WARNING",
+        "description": "Logging level",
+        "secret": false
+      }
+    ]
+  },
+  "adapter": {
+    "kit_spec": 1,
+    "service": "scholar",
+    "service_title": "RBAi Scholar",
+    "kind": "adapter",
+    "tools": "typed",
+    "log_level_env": "RBAI_SCHOLAR_LOG_LEVEL",
+    "instructions": "RBAi Scholar searches more than 24 million biomedical journal abstracts, more than 20 million of them in PubMed. It searches by meaning (semantic mode, the default), by exact terms (keyword mode), or both at once (a semantic query with one term in quotation marks). It also looks up papers by PubMed ID or DOI, finds papers similar to one paper, and lists a paper's references and the papers that cite it. Paper records, citation counts, references and citing papers come from OpenAlex. It holds journal papers only, so it has no preprints. Every call the service answers uses one search of the key's daily allowance, and a free key has 20 a day, so choose the way to search before sending a query. The bundled skill rbai-scholar says how.",
+    "targets": [
+      {
+        "name": "scholar",
+        "title": "RBAi Scholar API",
+        "base_url": "https://scholar.thedreamlabinnovations.com/v1/corpus",
+        "credential": {"env": "RBAI_SCHOLAR_KEY", "scheme": "header", "header_name": "x-api-key"},
+        "get_routes": [],
+        "read_post_routes": [
+          {"path": "/search", "query": []},
+          {"path": "/papers", "query": []},
+          {"path": "/similar", "query": []},
+          {"path": "/references", "query": []},
+          {"path": "/citing", "query": []}
+        ],
+        "headers": {"x-rbai-integration": "baranzinilab-biorouter"},
+        "timeout_s": 60,
+        "max_response_bytes": 10000000,
+        "min_interval_s": 1,
+        "documentation": "https://github.com/Insightwithhari/rbai-scholar/blob/main/docs/api.md",
+        "examples": ["/search"]
+      }
+    ]
+  },
+  "skills": [
+    {
+      "name": "rbai-scholar",
+      "form": "tools",
+      "title": "Calling RBAi Scholar",
+      "description": "How to call RBAi Scholar's tools: choose semantic, keyword or hybrid search, write quotation marks and Boolean terms the way each mode reads them, look up PubMed IDs and DOIs, follow references and citing papers, and spend the 20 searches a day of a free key with care.",
+      "method_skill": "literature-landscape-review"
+    }
+  ],
+  "readme_intro": "RBAi Scholar is a search service for biomedical literature that The Dream Lab Innovations runs. It holds more than 24 million biomedical journal abstracts, more than 20 million of them in PubMed. Paper records, citation counts, references and citing papers come from OpenAlex. This extension gives Biorouter five read-only tools for it: `scholar_search`, `scholar_papers`, `scholar_similar`, `scholar_references` and `scholar_citing`, beside the kit's `scholar_status`. Hariom Chaudhary of The Dream Lab Innovations wrote the extension with the Baranzini Lab's BRXT adapter kit. A free key gives 20 searches a day: https://thedreamlabinnovations.com/rbai-scholar#quickstart",
+  "provenance": {
+    "source": {
+      "origin": "third-party",
+      "upstreams": [
+        {
+          "kind": "program",
+          "repo": null,
+          "display": "RBAi Scholar",
+          "url": "https://thedreamlabinnovations.com/rbai-scholar",
+          "path": null,
+          "commit": null,
+          "version": null,
+          "licence": "LicenseRef-RBAi-Scholar-Terms",
+          "licence_note": "a hosted service: nothing of it ships with the extension, and The Dream Lab Innovations' terms of service govern its use (https://thedreamlabinnovations.com/terms-of-service)",
+          "copyright": null,
+          "copyright_note": null,
+          "credit": "The Dream Lab Innovations",
+          "people": [],
+          "use": ["hosted"],
+          "what": "the hosted search service of biomedical journal abstracts that every tool call is forwarded to, at scholar.thedreamlabinnovations.com/v1/corpus",
+          "files": [],
+          "via": null,
+          "upstream_notice": false,
+          "owner": "external",
+          "taken": null
+        },
+        {
+          "kind": "package",
+          "repo": "PrefectHQ/fastmcp",
+          "display": "FastMCP",
+          "url": "https://github.com/PrefectHQ/fastmcp",
+          "path": null,
+          "commit": null,
+          "version": "4.2.3",
+          "licence": "Apache-2.0",
+          "copyright": null,
+          "copyright_note": "its LICENSE is the Apache License 2.0 with no holder named; credit is the authors its pyproject.toml lists and Prefect, which its README names as the team that builds it",
+          "credit": "Jeremiah Lowin, Nate Nowack and Prefect",
+          "people": [],
+          "use": ["dependency"],
+          "what": "Python dependency: the MCP server framework the adapter runs on",
+          "files": [],
+          "via": null,
+          "upstream_notice": false,
+          "owner": "external",
+          "taken": null
+        },
+        {
+          "kind": "package",
+          "repo": "encode/httpx",
+          "display": "HTTPX",
+          "url": "https://github.com/encode/httpx",
+          "path": null,
+          "commit": null,
+          "version": "0.28.1",
+          "licence": "BSD-3-Clause",
+          "copyright": "Copyright © 2019, [Encode OSS Ltd](https://www.encode.io/).",
+          "copyright_note": "licence read at 0.28.1, the wheel's LICENSE.md",
+          "credit": "Encode OSS Ltd",
+          "people": [],
+          "use": ["dependency"],
+          "what": "Python dependency: the HTTP client the kit's safe_http sends every request with",
+          "files": [],
+          "via": null,
+          "upstream_notice": false,
+          "owner": "external",
+          "taken": null
+        },
+        {
+          "kind": "package",
+          "repo": "pydantic/pydantic",
+          "display": "Pydantic",
+          "url": "https://github.com/pydantic/pydantic",
+          "path": null,
+          "commit": null,
+          "version": "2.14.4",
+          "licence": "MIT",
+          "copyright": "Copyright (c) 2017 to present Pydantic Services Inc. and individual contributors.",
+          "copyright_note": "licence read at 2.14.4, the wheel's LICENSE",
+          "credit": "Pydantic Services Inc. and individual contributors",
+          "people": [],
+          "use": ["dependency"],
+          "what": "Python dependency: the schemas of the tools' arguments",
+          "files": [],
+          "via": null,
+          "upstream_notice": false,
+          "owner": "external",
+          "taken": null
+        },
+        {
+          "kind": "package",
+          "repo": "modelcontextprotocol/python-sdk",
+          "display": "MCP Python SDK",
+          "name": "mcp",
+          "url": "https://github.com/modelcontextprotocol/python-sdk",
+          "path": null,
+          "commit": null,
+          "version": "2.3.0",
+          "licence": "MIT",
+          "copyright": "Copyright (c) 2024 Anthropic, PBC",
+          "copyright_note": "licence read at 2.3.0, the wheel's LICENSE (the PyPI package is mcp); its package metadata names Model Context Protocol a Series of LF Projects, LLC. as author",
+          "credit": "Anthropic, PBC",
+          "people": [],
+          "use": ["dependency"],
+          "what": "Python dependency: the MCP types (mcp.types) the kit's tools return and annotate; FastMCP installs it",
+          "files": [],
+          "via": null,
+          "upstream_notice": false,
+          "owner": "external",
+          "taken": null
+        }
+      ],
+      "ideas_from": [],
+      "data_and_services": [
+        {
+          "kind": "service",
+          "name": "RBAi Scholar API (scholar.thedreamlabinnovations.com)",
+          "url": "https://scholar.thedreamlabinnovations.com/v1/corpus",
+          "terms": "Used with the person's own RBAi Scholar key. A free key gives 20 searches a day and resets at 00:00 UTC, and The Dream Lab Innovations' terms of service apply (https://thedreamlabinnovations.com/terms-of-service, read 2026-12-18).",
+          "credit": "The Dream Lab Innovations",
+          "cite": null,
+          "how": "read at run time"
+        },
+        {
+          "kind": "dataset",
+          "name": "OpenAlex",
+          "url": "https://openalex.org",
+          "terms": "OpenAlex releases every record under CC0, in the public domain (https://help.openalex.org/data/licenses/). RBAi Scholar's paper records, citation counts, references and citing papers come from it.",
+          "credit": "OurResearch",
+          "cite": null,
+          "how": "read at run time, through RBAi Scholar"
+        }
+      ],
+      "references": [],
+      "refused_sources": [],
+      "changes": "Packaging only: The Dream Lab Innovations wrote this extension on the Biorouter BRXT adapter kit, and BAAM lists it as released.",
+      "built_with": "brxt-adapter-kit 1.2.2"
+    },
+    "contributors": [
+      {"name": "Hariom Chaudhary", "affiliation": "The Dream Lab Innovations", "role": "author"},
+      {"name": "The Dream Lab Innovations", "affiliation": null, "role": "maintainer"}
+    ]
+  }
+}

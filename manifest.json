@@ -1,0 +1,38 @@
+{
+  "name": "rbaischolar",
+  "display_name": "RBAi Scholar",
+  "description": "Search RBAi Scholar's more than 24 million biomedical journal abstracts by meaning, by exact terms or both, look up papers by PubMed ID or DOI, find similar papers, and list a paper's references and citing papers. Your key goes only to scholar.thedreamlabinnovations.com.",
+  "version": "0.1.0",
+  "entry_point": "rbaischolar",
+  "repository": "https://github.com/Insightwithhari/biorouter-rbai-scholar",
+  "license": "Apache-2.0",
+  "tools_count": 6,
+  "env_vars": [
+    {
+      "key": "RBAI_SCHOLAR_KEY",
+      "required": true,
+      "auto_propagate": false,
+      "secret": true,
+      "description": "RBAi Scholar API key, which starts with rbai_sk_. It is sent only to scholar.thedreamlabinnovations.com. A free key gives 20 searches a day: https://thedreamlabinnovations.com/rbai-scholar#quickstart"
+    },
+    {
+      "key": "RBAI_SCHOLAR_LOG_LEVEL",
+      "required": false,
+      "auto_propagate": true,
+      "default": "WARNING",
+      "description": "Logging level",
+      "secret": false
+    }
+  ],
+  "skills": [
+    {
+      "name": "rbai-scholar",
+      "description": "How to call RBAi Scholar's tools: choose semantic, keyword or hybrid search, write quotation marks and Boolean terms the way each mode reads them, look up PubMed IDs and DOIs, follow references and citing papers, and spend the 20 searches a day of a free key with care."
+    }
+  ],
+  "credits": {
+    "origin": "third-party",
+    "line": "Bridges to RBAi Scholar by The Dream Lab Innovations; extension by the Baranzini Lab.",
+    "curated_by": "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "kit_spec": 1,
+  "service": "scholar",
+  "service_title": "RBAi Scholar",
+  "kind": "adapter",
+  "tools": "typed",
+  "log_level_env": "RBAI_SCHOLAR_LOG_LEVEL",
+  "instructions": "RBAi Scholar searches more than 24 million biomedical journal abstracts, more than 20 million of them in PubMed. It searches by meaning (semantic mode, the default), by exact terms (keyword mode), or both at once (a semantic query with one term in quotation marks). It also looks up papers by PubMed ID or DOI, finds papers similar to one paper, and lists a paper's references and the papers that cite it. Paper records, citation counts, references and citing papers come from OpenAlex. It holds journal papers only, so it has no preprints. Every call the service answers uses one search of the key's daily allowance, and a free key has 20 a day, so choose the way to search before sending a query. The bundled skill rbai-scholar says how.",
+  "targets": [
+    {
+      "name": "scholar",
+      "title": "RBAi Scholar API",
+      "base_url": "https://scholar.thedreamlabinnovations.com/v1/corpus",
+      "credential": {
+        "env": "RBAI_SCHOLAR_KEY",
+        "scheme": "header",
+        "header_name": "x-api-key"
+      },
+      "get_routes": [],
+      "read_post_routes": [
+        {
+          "path": "/search",
+          "query": []
+        },
+        {
+          "path": "/papers",
+          "query": []
+        },
+        {
+          "path": "/similar",
+          "query": []
+        },
+        {
+          "path": "/references",
+          "query": []
+        },
+        {
+          "path": "/citing",
+          "query": []
+        }
+      ],
+      "headers": {
+        "x-rbai-integration": "baranzinilab-biorouter"
+      },
+      "timeout_s": 60,
+      "max_response_bytes": 10000000,
+      "min_interval_s": 1,
+      "documentation": "https://github.com/Insightwithhari/rbai-scholar/blob/main/docs/api.md",
+      "examples": [
+        "/search"
+      ]
+    }
+  ],
+  "id": "rbaischolar",
+  "display_name": "RBAi Scholar"
+}

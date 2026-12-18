@@ -1,0 +1,16 @@
+{
+  "kit_version": "1.2.2",
+  "files": {
+    "src/rbaischolar/_kit/__init__.py": "02b7e29a2168b71a351c177895744d8f687fd2cf541e2e717d85d76f1cc92875",
+    "src/rbaischolar/_kit/provenance.py": "587b1a4ec2f92843f7a377a2cedd9066bd03db28781e4fed9a0d7a15a88b0e7c",
+    "src/rbaischolar/_kit/results.py": "8fbf0e8ff30cc56c7e2c1f288aa01405ae513e763e657ffae76d207c6b4bc77b",
+    "src/rbaischolar/_kit/safe_files.py": "635755a4f6ec6a9f5b04ceee57829291e88293e1e079eb6a9ebd7a71143d3c03",
+    "src/rbaischolar/_kit/safe_http.py": "1cf56743420166b3b7031003ad0029449e5f97015ac9c58b7f022cbc142e9fb1",
+    "src/rbaischolar/_kit/spec.py": "70f808d687e96981092c05e7db44174bfacc6d86d5e8bccc359ea9cf0ab6309d",
+    "src/rbaischolar/_kit/tools.py": "65213d0c562609311c0fff884a64d142ebd4e045ff5d8aa5f99cff0ee43552e6",
+    "tests/kit_testing/__init__.py": "952c691107878f8e29833a9d3c51dfbe1a986d8e3373b666ced0b21096e9481a",
+    "tests/kit_testing/echo_server.py": "447be304f8ab100293ac4e1d76617b768d191ddf62428aac69269873b923054b",
+    "tests/kit_testing/leak_suite.py": "80c712400719b185795d72f1dcc17281294ca36edde5ef2729a2aba202ed2bde",
+    "tests/kit_testing/stdio_probe.py": "bfd79724ff96c176953b8fe6e99a38f31b0b822ffcd29e9ebcc1799bc88abc0e"
+  }
+}
