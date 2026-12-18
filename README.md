@@ -6,6 +6,8 @@ Current version: **0.1.0**
 
 RBAi Scholar is a search service for biomedical literature that The Dream Lab Innovations runs. It holds more than 24 million biomedical journal abstracts, more than 20 million of them in PubMed. Paper records, citation counts, references and citing papers come from OpenAlex. This extension gives Biorouter five read-only tools for it: `scholar_search`, `scholar_papers`, `scholar_similar`, `scholar_references` and `scholar_citing`, beside the kit's `scholar_status`. Hariom Chaudhary of The Dream Lab Innovations wrote the extension with the Baranzini Lab's BRXT adapter kit. A free key gives 20 searches a day: https://thedreamlabinnovations.com/rbai-scholar#quickstart
 
+The Dream Lab Innovations wrote this extension and maintains it. The BRXT adapter kit writes the credit lines in "Provenance and credits" below. The kit has no wording yet for an extension written by the company that runs the service, so those lines name the Baranzini Lab as the extension's author. We have asked the Biorouter team how they would like it credited.
+
 This is a Biorouter extension (a `.brxt` bundle) built on the BRXT adapter kit
 1.2.2. Install it from BAAM in Biorouter, or from a file:
 
